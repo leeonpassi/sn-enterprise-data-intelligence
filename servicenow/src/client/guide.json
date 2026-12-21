@@ -1,0 +1,50 @@
+{
+  "key": "intel",
+  "title": "Enterprise Data Intelligence",
+  "role": "Service operations \u2022 Contract desk",
+  "question": "Can we commit to a priority response?",
+  "story": "A reseller requests priority support. Follow the account from CRM to billing, then verify the service tier and freshness of each observation.",
+  "labels": [
+    "Conflicting sources",
+    "Reconciled records"
+  ],
+  "good": {
+    "rows": [
+      {
+        "source": "CRM",
+        "account": "North",
+        "contract": "C2",
+        "tier": "Premium",
+        "age": 1
+      },
+      {
+        "source": "Billing",
+        "account": "North",
+        "contract": "C2",
+        "tier": "Premium",
+        "age": 3
+      }
+    ]
+  },
+  "accent": "#315bb2",
+  "limits": "The evidence graph is an application join. A separate Workflow Data Fabric probe compares order status only. It never certifies a contract or provisions Knowledge Graph.",
+  "endpoint": "/api/x_snc_lp_intel/intel_checks/run",
+  "rules": {
+    "pair": [
+      "Both sources present",
+      "Request the missing CRM or billing record."
+    ],
+    "join": [
+      "Same account and contract",
+      "Resolve the customer key mismatch before joining."
+    ],
+    "fresh": [
+      "Fresh within 24 hours",
+      "Refresh stale source observations."
+    ],
+    "tier": [
+      "Priority entitlement",
+      "Confirm premium coverage with both system owners."
+    ]
+  }
+}

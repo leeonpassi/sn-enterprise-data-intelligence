@@ -1,0 +1,6 @@
+{
+  "scope": "x_snc_lp_intel",
+  "scopeId": "0fd70fa984f3550191c6fbc8c04a22a8",
+  "name": "Enterprise Data Intelligence",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}
