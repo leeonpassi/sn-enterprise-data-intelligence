@@ -2,6 +2,46 @@
 
 [![Verify](https://github.com/leeonpassi/sn-enterprise-data-intelligence/actions/workflows/check.yml/badge.svg)](https://github.com/leeonpassi/sn-enterprise-data-intelligence/actions/workflows/check.yml)
 
+Join CRM and billing exports by the exact tenant and contract pair. Reject missing counterparts, duplicate keys, tier differences and observations outside the 24 hours ending at asOf. Supply UTC times to the second. Use the same snapshot time for both exports.
+
+## Analyze your own evidence
+
+Use Node 24 and pnpm 10.34.6. Start from the repository root. The command line needs no dependencies. Replace [pass.json](lux/pass.json) with a normalized export that follows the same structure. Use pseudonymous identifiers and keep sensitive input outside the repository.
+
+```sh
+node lux/cli.mjs lux/pass.json
+node --test lux/domain.test.mjs
+cd lux
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm start
+```
+
+Open [the local LUX app](http://127.0.0.1:4822). Select **Open JSON file**, then **Run checks**. Review each flagged item at its one-based source position. Correct the source and rerun. **Export report** downloads the decision and findings. Editing input clears stale results. **Load example** provides a separate practice case.
+
+![Example review in the standalone LUX app](lux/preview.png)
+
+### Automation and deployment
+
+Pipe JSON to `node lux/cli.mjs` or pass one file path. Exit 0 means every check passed, 1 means the input could not be processed and 2 means human review. The limit is 1 MiB, with up to 5,000 rows per list. Reports show up to 100 findings per analysis. Percentages count passing rules, so use the decision and failed IDs for gating. A passing result never triggers a write or approval.
+
+Run the standalone UI in Docker from the repository root. Keep the loopback binding and port shown.
+
+```sh
+docker build -t sn-enterprise-data-intelligence-lux lux
+docker run --rm --read-only --cap-drop ALL -p 127.0.0.1:4822:4822 sn-enterprise-data-intelligence-lux
+```
+
+### Architecture and limits
+
+The [LUX page](lux/src/lux/pages/home/page.js) uses ServiceNow AIUXElement and the native alert component. The pinned browser build uses the package's versioned modules, disables remote theme lookup and uses its no-op telemetry module. Recheck those internal paths when upgrading. Installation needs registry access. Runtime needs no instance, model key or remote API. The HTTP server serves static assets only. Review files stay in the browser. Keep exported reports private because method labels and operational metrics may be sensitive.
+
+The browser and CLI share [validation](lux/analyze.mjs), [domain rules](lux/domain.mjs) and the [Build Agent scorecard](lux/score.mjs). A test compares the scoring source with the scoped app. Checks are deterministic. Use human review for meaning, authenticity and final authorization. This local single-user tool has no authentication or durable audit log. For shared hosting, add identity, access control, audit retention and approved data handling first.
+
+## Separate ServiceNow simulation
+
+The original scoped app and root Compose service below exercise policy and approval scenarios. They use a different input contract from the standalone analyzer. Keep simulation records separate from operational evidence.
+
 **Can we commit to a priority response?** A reseller requests priority support. Follow the account from CRM to billing, then verify the service tier and freshness of each observation.
 
 **For Service operations • Contract desk** · [Architecture and operations](OPERATIONS.md) · [Policy](policy.mjs) · [Instance tests](instance_test.py)

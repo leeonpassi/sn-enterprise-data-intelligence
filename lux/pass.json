@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-10-12T09:00:00Z",
+  "crm": [
+    {
+      "tenant": "T1",
+      "contract": "C1",
+      "tier": "priority",
+      "observed": "2026-10-12T08:00:00Z"
+    }
+  ],
+  "billing": [
+    {
+      "tenant": "T1",
+      "contract": "C1",
+      "tier": "priority",
+      "observed": "2026-10-12T08:00:00Z"
+    }
+  ]
+}
