@@ -1,3 +1,13 @@
+# Enterprise Data Intelligence Live
+
+Reconcile contract coverage and tier across two independent exports.
+
+**[Download ServiceNow update set](https://github.com/leeonpassi/sn-enterprise-data-intelligence/releases/download/live-v1.0.0/x_snc_wf_intel.xml)** · [Installation and workflow guide](live/README.md) · [Source](live/)
+
+Import the XML in a development instance, preview and commit, then open **Enterprise Data Intelligence → Live workspace**. The scoped app runs on ServiceNow and saves review outcomes. The earlier project below is separate and is not required for this release.
+
+---
+
 # Enterprise Data Intelligence
 
 [![Verify](https://github.com/leeonpassi/sn-enterprise-data-intelligence/actions/workflows/check.yml/badge.svg)](https://github.com/leeonpassi/sn-enterprise-data-intelligence/actions/workflows/check.yml)
